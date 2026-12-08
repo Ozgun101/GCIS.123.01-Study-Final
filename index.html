@@ -4,73 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GCIS-123 Practice Lab</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool: a workbench you practise in, calm and exact
-   IDEA a course workbook: lesson pages you can run, exercises built line by line with a console beside them
-   PICTURE the live editor, its Run box and console, and the test sheet ticking as cases pass
-   COLOUR white paper, ink #121212, red #e3120b for the course tab and failures, slate #2e6f8e for passes and values, panels #e3ecf0
-   TYPE Source Serif 4 for titles, Inter for text, JetBrains Mono for code
-   LAYOUT unit tabs on top; list beside statement + workbench; drawer for lesson look-ups; one column under 900px */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5a6268,#9db0b9);--red:#e3120b;--redt:light-dark(#c40f09,#ff6a5f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#cfd9de,#2a3b44);--hl:light-dark(#fff4d6,#3a3216);--code:#0f1a1f;--codeink:#e6edf0;--val:#8fd3f4;--errc:#ff8a80}
+/* Plain course tool: system fonts, neutral greys, one blue accent, VS Code Dark+ for all code. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#1f2328,#e6edf3);--mute:light-dark(#59636e,#9198a1);
+--line:light-dark(#d1d9e0,#30363d);--soft:light-dark(#f6f8fa,#151b23);--blue:light-dark(#0969da,#4493f8);
+--green:light-dark(#1a7f37,#3fb950);--red:light-dark(#d1242f,#f85149);--mark:light-dark(#fff8c5,#2e2a12);
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+--ed:#1e1e1e;--edbar:#252526;--edline:#333;--edink:#d4d4d4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0}
-code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-code{font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--panel);padding:12px 14px;border-radius:6px;font-size:14px;line-height:1.5}
-pre code{background:none;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0}
+a{color:var(--blue)}
+code,pre,textarea{font-family:var(--mono);font-variant-ligatures:none}
+code{font-size:.88em;background:var(--soft);border:1px solid var(--line);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--ed);color:var(--edink);padding:10px 14px;border-radius:6px;font-size:13.5px;line-height:1.55;margin:10px 0}
+pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
 button{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* VS Code Dark+ token colours */
+.k{color:#c586c0}.kw{color:#569cd6}.fn{color:#dcdcaa}.cl{color:#4ec9b0}.st{color:#ce9178}.nu{color:#b5cea8}.cm{color:#6a9955}.va{color:#9cdcfe}
 </style>
 </head>
 <body>
 
 <style>
-.top{padding:0 max(4vw,16px);border-bottom:1px solid var(--rule)}
-.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px 5px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;padding:14px 0 16px}
-.head h1{font-size:clamp(32px,4.4vw,46px)}
-.head p{margin:6px 0 0;color:var(--mute);max-width:66ch}
-.tally{text-align:right;white-space:nowrap}
-.tally b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:40px;line-height:1}
-.tally span{color:var(--mute);font-size:14px}
-.units{display:flex;gap:4px;overflow-x:auto;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}
-.units button{flex:none;border:0;background:none;color:var(--mute);padding:10px 14px 12px;cursor:pointer;border-bottom:3px solid transparent;min-height:44px;text-align:left}
-.units button b{display:block;color:var(--ink);font-weight:600}
-.units button small{font-size:13px}
-.units button[aria-selected=true]{border-bottom-color:var(--red)}
-:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.top{border-bottom:1px solid var(--line);padding:0 max(3vw,16px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:14px 0 6px}
+.head h1{font-size:20px}
+.head span{color:var(--mute);font-size:14px}
+.units{display:flex;gap:2px;overflow-x:auto;margin:0 calc(-1*max(3vw,16px));padding:0 max(3vw,16px)}
+.units button{flex:none;border:0;background:none;color:var(--mute);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;min-height:44px;font-size:14px}
+.units button b{color:var(--ink);font-weight:600}
+.units button[aria-selected=true]{border-bottom-color:var(--blue);color:var(--ink)}
+.units button:hover{color:var(--ink)}
 </style>
 <header class="top">
-  <span class="tab">GCIS-123 · Units 8–12</span>
-  <div class="head">
-    <div>
-      <h1>Python practice lab</h1>
-      <p>Read a lesson and run its examples, then build each problem a step at a time: try your code on any input in the Run box, watch the output, and press Run tests when you think it's right.</p>
-    </div>
-    <div class="tally"><b id="tally">0 / 26</b><span>problems solved</span></div>
-  </div>
+  <div class="head"><h1>GCIS-123 Practice Lab</h1><span><span id="tally">0 / 26</span> solved</span></div>
   <nav class="units" id="units" role="tablist" aria-label="Units"></nav>
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1500px;margin:0 auto}
-.side{border-right:1px solid var(--rule);padding:18px 0 40px}
-.side h2{font-size:15px;font-family:Inter,sans-serif;color:var(--mute);font-weight:500;padding:0 18px 8px}
-.side a{display:flex;gap:10px;align-items:center;padding:9px 18px;color:var(--ink);text-decoration:none;min-height:44px;border-left:3px solid transparent}
-.side a:hover{background:var(--panel)}
-.side a[aria-current=page]{background:var(--panel);border-left-color:var(--red);font-weight:600}
-.side .mark{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center;font-size:11px;color:#fff}
-.side .done .mark{background:var(--slate);border-color:var(--slate)}
-.side .les .mark{border-radius:3px;background:var(--red);border-color:var(--red)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1500px;margin:0 auto}
+.side{border-right:1px solid var(--line);padding:14px 8px 40px}
+.side h2{font-size:12px;color:var(--mute);font-weight:600;padding:0 10px 6px}
+.side a{display:flex;gap:8px;align-items:center;padding:6px 10px;color:var(--ink);text-decoration:none;min-height:40px;border-radius:6px;font-size:14px}
+.side a:hover{background:var(--soft)}
+.side a[aria-current=page]{background:var(--soft);font-weight:600;box-shadow:inset 2px 0 0 var(--blue)}
+.side .mark{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:10px;color:#fff}
+.side .done .mark{background:var(--green);border-color:var(--green)}
+.side .les .mark{border-radius:3px;border-color:var(--mute)}
 .side .t{flex:1;line-height:1.3}
 .side .d{font-size:12px;color:var(--mute);font-weight:400}
-main{padding:24px max(3vw,16px) 64px}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--rule);padding:10px 0;display:flex;overflow-x:auto;gap:4px}.side h2{display:none}.side a{flex:none;border-left:0;border-bottom:3px solid transparent;padding:8px 12px}.side a[aria-current=page]{border-bottom-color:var(--red)}.side .d{display:none}}
+main{padding:20px max(2.5vw,16px) 64px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);padding:6px 8px;display:flex;overflow-x:auto;gap:2px}.side h2,.side .d{display:none}.side a{flex:none}}
 </style>
 <div class="wrap">
   <nav class="side" id="side" aria-label="Lesson and problems"></nav>
@@ -79,136 +70,137 @@ main{padding:24px max(3vw,16px) 64px}
 
 <style>
 /* lesson */
-.lesson{max-width:80ch}
-.kick{color:var(--redt);font-weight:600;font-size:14px}
-.lesson>h2{font-size:clamp(30px,3.6vw,42px);margin:4px 0 10px}
-.gist{font-size:19px;line-height:1.45;margin:0 0 14px}
-.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
-.toc a{display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 11px}
-.toc a:hover{background:var(--panel)}
-.lsec{padding:6px 16px 10px;margin:22px -16px 0;border-left:3px solid transparent;border-radius:0 6px 6px 0;scroll-margin-top:16px}
-.lsec h3{font-size:23px;margin:10px 0 8px}
-.lsec p,.lsec li{max-width:72ch}
-.lsec.hl{border-left-color:var(--red);background:var(--hl);animation:flash 1.6s ease-out}
-@keyframes flash{0%{background:color-mix(in srgb,var(--red) 22%,var(--hl))}100%{background:var(--hl)}}
-.lsec table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
-.lsec th,.lsec td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-.note{color:var(--mute);font-size:15px}
-.used{font-size:14px;color:var(--mute);margin:10px 0 0}
-.used a{color:var(--slate);font-weight:500}
+.lesson{max-width:78ch}
+.kick{color:var(--mute);font-size:13px}
+.lesson>h2{font-size:26px;margin:2px 0 8px}
+.gist{font-size:16px;margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;padding:0;list-style:none;font-size:14px}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.lsec{padding:2px 14px 8px;margin:20px -14px 0;border-left:2px solid transparent;scroll-margin-top:12px}
+.lsec h3{font-size:18px;margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.lsec.hl{border-left-color:var(--blue);background:var(--mark)}
+.lsec table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.lsec th,.lsec td{text-align:left;padding:6px 8px;border:1px solid var(--line);vertical-align:top}
+.lsec th{background:var(--soft)}
+.note{color:var(--mute);font-size:14px}
+.used{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .tblw{overflow-x:auto}
 /* runnable snippet */
-.snip{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code);color:var(--codeink);border:1px solid #233139}
-.snip textarea{display:block;width:100%;border:0;outline:0;background:transparent;color:inherit;font-size:14px;line-height:1.6;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
-.snipbar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid #233139;background:#132229}
-.snipbar span{font-size:12.5px;color:#8ea4b0;margin-left:auto}
-.sbtn{border:1px solid #35505c;background:transparent;color:#e6edf0;border-radius:5px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px}
-.sbtn.go{background:var(--slate);border-color:var(--slate);color:#fff;font-weight:600}
-.snip:focus-within{box-shadow:0 0 0 2px var(--slate)}
-/* console output (shared) */
-.con{background:#0a1418;color:#dfe7ea;font:13.5px/1.55 "JetBrains Mono",monospace;padding:10px 14px;border-top:1px solid #233139;max-height:340px;overflow:auto}
+.snip{margin:10px 0;border-radius:6px;overflow:hidden;background:var(--ed);color:var(--edink);border:1px solid var(--edline)}
+.snipbar{display:flex;gap:6px;align-items:center;padding:5px 8px;border-top:1px solid var(--edline);background:var(--edbar)}
+.snipbar span{font-size:12px;color:#8b8b8b;margin-left:auto;font-family:var(--sans)}
+.sbtn{border:1px solid #454545;background:#3a3d41;color:#e6e6e6;border-radius:4px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
+.sbtn:hover{background:#45494e}
+.sbtn.go{background:#0e639c;border-color:#0e639c;color:#fff}
+.sbtn.go:hover{background:#1177bb}
+/* code editor with highlighting overlay */
+.ed{position:relative}
+.ed pre.hl,.ed textarea{margin:0;border:0;border-radius:0;font:13.5px/1.6 var(--mono);font-variant-ligatures:none;tab-size:4;white-space:pre;padding:10px 14px;letter-spacing:0;word-spacing:0}
+.ed pre.hl{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;color:var(--edink)}
+.ed textarea{position:relative;display:block;width:100%;background:transparent;color:transparent;caret-color:#aeafad;outline:0;resize:vertical;overflow:auto}
+.ed textarea::selection{background:rgba(38,79,120,.75);color:transparent}
+/* console */
+.con{background:#181818;color:#cccccc;font:13px/1.55 var(--mono);padding:8px 14px;border-top:1px solid var(--edline);max-height:320px;overflow:auto}
 .con:empty{display:none}
 .con pre.o{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:none;padding:0;border-radius:0;color:inherit;font-size:inherit;line-height:inherit;overflow:visible}
-.con .v{color:var(--val);white-space:pre-wrap;overflow-wrap:anywhere}
-.con .v i{font-style:normal;color:#7d93a0;font-family:Inter,sans-serif;font-size:12px;margin-left:8px;border:1px solid #2c4350;border-radius:4px;padding:0 5px}
-.con .e{color:var(--errc);white-space:pre-wrap;overflow-wrap:anywhere}
-.con .m{color:#7d93a0;font-family:Inter,sans-serif;font-size:13px}
+.con .v{color:#4fc1ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.con .v i{font-style:normal;color:#8b8b8b;margin-left:8px}
+.con .e{color:#f48771;white-space:pre-wrap;overflow-wrap:anywhere}
+.con .m{color:#8b8b8b;font-family:var(--sans)}
 </style>
 
 <style>
 /* problem statement */
-.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 @media(max-width:1180px){.prob{grid-template-columns:minmax(0,1fr)}}
-.ptitle h2{font-size:clamp(28px,3.2vw,38px)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.ptitle h2{font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mute);margin:4px 0 12px}
 .diff{font-weight:600}
-.diff.Easy{color:var(--slate)}.diff.Medium{color:var(--redt)}
-.solved{color:#fff;background:var(--slate);padding:1px 8px;border-radius:3px;font-weight:600}
-.stmt p,.stmt li{max-width:68ch}
-.stmt h3{font-size:18px;margin:22px 0 6px;font-family:Inter,sans-serif}
-.io{width:100%;border-collapse:collapse;font-size:15px}
-.io th,.io td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-.io th{font-weight:600;color:var(--mute);font-size:13px}
-.io td.n{font-family:"JetBrains Mono",monospace;white-space:nowrap}
-.ty{display:inline-block;font-size:13px;border:1px solid var(--slate);color:var(--slate);border-radius:4px;padding:0 6px;white-space:nowrap}
-.ex{background:var(--panel);border-radius:6px;padding:10px 14px;margin:8px 0;font-size:14px}
-.ex div{font-family:"JetBrains Mono",monospace;overflow-wrap:anywhere}
-.ex span{color:var(--mute);font-family:Inter,sans-serif}
+.diff.Easy{color:var(--green)}.diff.Medium{color:#bf8700}
+.solved{color:var(--green);font-weight:600}
+.solved::before{content:"✓ "}
+.stmt p,.stmt li{max-width:70ch}
+.stmt h3{font-size:15px;margin:20px 0 6px}
+.io{width:100%;border-collapse:collapse;font-size:14px}
+.io th,.io td{text-align:left;padding:5px 8px;border:1px solid var(--line);vertical-align:top}
+.io th{background:var(--soft);font-weight:600}
+.io td.n{font-family:var(--mono);white-space:nowrap}
+.ty{font-family:var(--mono);font-size:13px;color:var(--blue);white-space:nowrap}
+.ex{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0;font-size:13.5px;background:var(--soft)}
+.ex div{font-family:var(--mono);overflow-wrap:anywhere}
+.ex span{color:var(--mute);font-family:var(--sans)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0;list-style:none}
-.chip{border:1px solid var(--slate);color:var(--slate);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;min-height:34px}
-.chip:hover,.chip[aria-expanded=true]{background:var(--slate);color:#fff}
-.chip.plain{border-color:var(--rule);color:var(--ink);cursor:default}
-.chip.plain:hover{background:var(--bg);color:var(--ink)}
-.chips.no li{border:1px solid color-mix(in srgb,var(--red) 45%,var(--rule));color:var(--redt);border-radius:999px;padding:3px 10px;font-size:14px}
-.sub{font-size:14px;color:var(--mute);margin:2px 0 6px}
-details{margin:12px 0;border-top:1px solid var(--rule);padding-top:8px}
+.chip{border:1px solid var(--line);color:var(--blue);background:var(--bg);border-radius:6px;padding:3px 10px;font-size:13.5px;cursor:pointer;min-height:32px}
+.chip:hover,.chip[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}
+.chip.plain{color:var(--ink);cursor:default}
+.chips.no li{border:1px solid var(--line);color:var(--red);border-radius:6px;padding:2px 9px;font-size:13.5px;font-family:var(--mono)}
+.sub{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+details{margin:10px 0;border-top:1px solid var(--line);padding-top:6px}
 summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
 /* steps */
-.steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
-.steps li{counter-increment:st;position:relative;padding:12px 14px 12px 50px;border:1px solid var(--rule);border-radius:8px;margin-bottom:10px}
-.steps li::before{content:counter(st);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:600;font-size:14px}
-.steps li.ok{border-color:color-mix(in srgb,var(--slate) 50%,var(--rule))}
-.steps li.ok::before{content:"✓";background:var(--slate);color:#fff}
-.steps b{display:block;margin-bottom:2px}
-.steps p{margin:4px 0}
-.steps pre{margin:8px 0 6px;font-size:13px;padding:8px 10px}
-.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.see{font-size:14.5px;color:var(--mute)}
+.steps{padding:0 0 0 22px;margin:6px 0}
+.steps li{padding:8px 0 10px 4px;border-bottom:1px solid var(--line)}
+.steps li::marker{font-weight:600;color:var(--mute)}
+.steps li.ok::marker{color:var(--green)}
+.steps b{display:block}
+.steps p{margin:2px 0}
+.steps pre{margin:6px 0;font-size:12.5px;padding:6px 10px}
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+.see{font-size:14px;color:var(--mute)}
 .see em{font-style:normal;font-weight:600;color:var(--ink)}
-.tick{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer;margin-left:auto}
-.tick input{width:18px;height:18px;accent-color:var(--slate)}
+.tick{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--mute);cursor:pointer;margin-left:auto}
+.tick input{width:16px;height:16px;accent-color:var(--green)}
 </style>
 
 <style>
 /* workbench */
-.ide{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:4px}
+.ide{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 @media(max-width:1180px){.ide{position:static;max-height:none}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.btn{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
-.btn:hover{background:var(--panel)}
-.btn.run{background:var(--slate);border-color:var(--slate);color:#fff;font-weight:600}
-.btn.test{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-.btn.run:hover{background:#255d78}.btn.test:hover{background:#c40f09}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--mute)}
+.btn.run{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.test{background:#1f883d;border-color:#1f883d;color:#fff}
+.btn.run:hover,.btn.test:hover{filter:brightness(1.08)}
+.btn.sm{min-height:30px;font-size:13px;padding:0 10px}
 .btn[disabled]{opacity:.6;cursor:progress}
-.status{font-size:13px;color:var(--mute);margin-left:auto}
-.box{background:var(--code);color:var(--codeink);border-radius:8px;overflow:hidden;border:1px solid #233139}
-.box:focus-within{box-shadow:0 0 0 2px var(--slate)}
-.lbl{display:flex;justify-content:space-between;gap:8px;font:600 12.5px Inter,sans-serif;color:#8ea4b0;padding:7px 12px;background:#132229;border-bottom:1px solid #233139}
-.lbl span{font-weight:400}
+.status{font-size:12.5px;color:var(--mute);margin-left:auto}
+.box{background:var(--ed);color:var(--edink);border-radius:6px;overflow:hidden;border:1px solid var(--edline)}
+.lbl{display:flex;justify-content:space-between;gap:8px;font:12px var(--sans);color:#bbbbbb;padding:6px 12px;background:var(--edbar);border-bottom:1px solid var(--edline)}
+.lbl span{color:#8b8b8b}
 .editor{display:grid;grid-template-columns:auto minmax(0,1fr)}
-.gut{padding:12px 8px 12px 12px;text-align:right;color:#5d7380;font:14px/1.6 "JetBrains Mono",monospace;user-select:none;white-space:pre;overflow:hidden}
-.box textarea{display:block;width:100%;border:0;outline:0;background:transparent;color:inherit;font-size:14px;line-height:1.6;padding:12px 14px 12px 6px;tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+.gut{padding:10px 6px 10px 12px;text-align:right;color:#858585;font:13.5px/1.6 var(--mono);user-select:none;white-space:pre;overflow:hidden}
+.editor .ed pre.hl,.editor .ed textarea{padding-left:8px}
 #code{min-height:300px}
-#scratch{min-height:92px;padding-left:14px}
-.kbd{font-size:12.5px;color:var(--mute);margin:6px 0 10px}
-.lint{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--red);background:var(--panel);font-size:14px}
-.outbox{margin-top:10px}
-.outbox .con{max-height:300px;border-top:0}
-.sum{display:flex;align-items:baseline;gap:12px;margin:14px 0 8px}
-.sum b{font-family:"Source Serif 4",Georgia,serif;font-size:28px}
-.sum.pass b{color:var(--slate)}.sum.fail b{color:var(--redt)}
-.cases{width:100%;border-collapse:collapse;font-size:13.5px}
-.cases td,.cases th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-.cases th{font-weight:600;color:var(--mute);font-size:13px}
-.cases td{font-family:"JetBrains Mono",monospace;overflow-wrap:anywhere}
-.cases td.s{font-family:Inter,sans-serif;font-weight:600;white-space:nowrap}
-.cases tr.ok td.s{color:var(--slate)}.cases tr.bad td.s{color:var(--redt)}
-.err{background:var(--panel);border-left:3px solid var(--red);padding:10px 12px;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:600px){.cases thead{display:none}.cases tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}.cases td{border:0;padding:2px 0}.cases td[data-l]::before{content:attr(data-l) "  ";font-family:Inter,sans-serif;color:var(--mute);font-size:12px}}
+#scratch{min-height:84px}
+.kbd{font-size:12px;color:var(--mute);margin:6px 0 10px}
+.lint{margin:8px 0 0;padding:6px 10px;border:1px solid var(--line);border-left:3px solid #bf8700;border-radius:4px;font-size:13.5px}
+.sum{display:flex;align-items:baseline;gap:10px;margin:12px 0 6px}
+.sum b{font-size:18px}
+.sum.pass b{color:var(--green)}.sum.fail b{color:var(--red)}
+.cases{width:100%;border-collapse:collapse;font-size:13px}
+.cases td,.cases th{text-align:left;padding:5px 8px;border:1px solid var(--line);vertical-align:top}
+.cases th{background:var(--soft);font-weight:600}
+.cases td{font-family:var(--mono);overflow-wrap:anywhere}
+.cases td.s{font-family:var(--sans);font-weight:600;white-space:nowrap}
+.cases tr.ok td.s{color:var(--green)}.cases tr.bad td.s{color:var(--red)}
+.err{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:8px 10px;font-family:var(--mono);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.cases thead{display:none}.cases tr{display:grid;padding:6px 0;border-bottom:1px solid var(--line)}.cases td{border:0;padding:2px 0}.cases td[data-l]::before{content:attr(data-l) "  ";font-family:var(--sans);color:var(--mute);font-size:12px}}
 </style>
 
 <style>
 /* lesson drawer */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,94vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(0,0,0,.18);z-index:20;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .22s ease-out;visibility:hidden}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,94vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 18px rgba(0,0,0,.12);z-index:20;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .18s ease-out;visibility:hidden}
 .drawer.open{transform:none;visibility:visible}
-.dhead{display:flex;gap:10px;align-items:start;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--rule)}
-.dhead small{display:block;color:var(--redt);font-weight:600;font-size:13px}
-.dhead h3{font-size:24px;margin-top:2px}
-.dbody{overflow:auto;padding:4px 20px 20px}
-.dbody .lsec{margin:12px -20px 0;padding:4px 20px 10px;border-left-color:var(--red);background:var(--hl)}
+.dhead{display:flex;gap:10px;align-items:start;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dhead small{display:block;color:var(--mute);font-size:12.5px}
+.dhead h3{font-size:18px}
+.dbody{overflow:auto;padding:0 16px 16px}
+.dbody .lsec{margin:12px -16px 0;padding:2px 16px 8px;border-left-color:var(--blue);background:var(--mark)}
 .dbody .lsec h3{display:none}
-.dfoot{padding:12px 20px;border-top:1px solid var(--rule);display:flex;gap:8px;flex-wrap:wrap}
-.x{border:0;background:var(--panel);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;flex:none}
+.dfoot{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+.x{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:6px;cursor:pointer;font-size:18px;line-height:1;flex:none}
 </style>
 <aside class="drawer" id="drawer" aria-label="Lesson notes" aria-hidden="true">
   <div class="dhead"><div><small id="dunit"></small><h3 id="dtitle"></h3></div><button class="x" id="dclose" aria-label="Close notes">×</button></div>
@@ -410,6 +402,48 @@ function renderSegs(el, segs, lesson) {
   }).join('');
 }
 
+/* ---------- Python highlighting (VS Code Dark+ colours) ---------- */
+const KW_CTRL = new Set('if elif else for while return break continue pass import from as try except finally raise with yield del assert global nonlocal'.split(' '));
+const KW_BLUE = new Set('def class lambda None True False and or not in is self'.split(' '));
+const TYPES = new Set('list dict set tuple int str float bool object type range'.split(' '));
+const TOK = /(#[^\n]*)|([rRbBfFuU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)|([\s\S])/g;
+const CALL = /\s*\(/y;
+function hlPy(src) {
+  let out = '', prev = '', m;
+  const span = (c, t) => '<span class="' + c + '">' + esc(t) + '</span>';
+  TOK.lastIndex = 0;
+  while ((m = TOK.exec(src))) {
+    const t = m[0];
+    if (m[1]) { out += span('cm', t); prev = ''; }
+    else if (m[2]) { out += span('st', t); prev = ''; }
+    else if (m[3]) { out += span('nu', t); prev = ''; }
+    else if (m[4]) {
+      let c;
+      CALL.lastIndex = TOK.lastIndex;
+      if (prev === 'def') c = 'fn';
+      else if (prev === 'class') c = 'cl';
+      else if (KW_CTRL.has(t)) c = 'k';
+      else if (KW_BLUE.has(t)) c = 'kw';
+      else if (TYPES.has(t) || /Error$|Exception$/.test(t) || /^[A-Z][a-z0-9]/.test(t)) c = 'cl';
+      else if (CALL.test(src)) c = 'fn';
+      else c = 'va';
+      out += span(c, t); prev = t;
+    } else { out += esc(t); if (!/\s/.test(t)) prev = ''; }
+  }
+  return out;
+}
+function makeEditor(ta, gut) {
+  const pre = document.createElement('pre');
+  pre.className = 'hl'; pre.setAttribute('aria-hidden', 'true');
+  ta.parentElement.insertBefore(pre, ta);
+  const sync = () => { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; if (gut) gut.scrollTop = ta.scrollTop; };
+  ta.paint = () => { pre.innerHTML = hlPy(ta.value) + '\n'; sync(); };
+  ta.addEventListener('input', ta.paint);
+  ta.addEventListener('scroll', sync);
+  ta.paint();
+}
+function paintStatic(root) { root.querySelectorAll('pre > code').forEach(c => { c.innerHTML = hlPy(c.textContent); }); }
+
 /* ---------- editing keys (shared by every textarea) ---------- */
 function editKey(e, ta, onRun, onTest) {
   const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
@@ -445,13 +479,13 @@ function mountSnips(root) {
     const code = pre.textContent;
     const box = document.createElement('div');
     box.className = 'snip';
-    box.innerHTML = '<textarea spellcheck="false" autocapitalize="off" aria-label="Example code you can edit"></textarea><div class="snipbar"><button class="sbtn go">Run</button><button class="sbtn">Reset</button><span>Edit and re-run · values show after →</span></div><div class="con" aria-live="polite"></div>';
+    box.innerHTML = '<div class="ed"><textarea spellcheck="false" autocapitalize="off" aria-label="Example code you can edit"></textarea></div><div class="snipbar"><button class="sbtn go">Run</button><button class="sbtn">Reset</button><span>editable · Ctrl/⌘ + Enter runs</span></div><div class="con" aria-live="polite"></div>';
     pre.replaceWith(box);
     const ta = box.querySelector('textarea'), con = box.querySelector('.con'), [go, reset] = box.querySelectorAll('button');
-    ta.value = code; fit(ta);
+    ta.value = code; fit(ta); makeEditor(ta);
     const run = () => { if (!py('scratch', '', '', ta.value, go, r => renderSegs(con, r, true))) con.innerHTML = '<div class="m">Another run is still going…</div>'; };
     go.addEventListener('click', run);
-    reset.addEventListener('click', () => { ta.value = code; fit(ta); con.innerHTML = ''; });
+    reset.addEventListener('click', () => { ta.value = code; fit(ta); ta.paint(); con.innerHTML = ''; });
     ta.addEventListener('input', () => fit(ta));
     ta.addEventListener('keydown', e => editKey(e, ta, run));
   });
@@ -463,11 +497,11 @@ function renderChrome(unit, cur) {
   $('#tally').textContent = solvedCount() + ' / ' + D.problems.length;
   $('#units').innerHTML = UNITS.map(u => {
     const n = D.problems.filter(p => p.unit === u).length;
-    return '<button role="tab" aria-selected="' + (u === unit) + '" data-u="' + u + '"><small>Unit ' + u + ' · ' + solvedCount(u) + '/' + n + '</small><b>' + esc(D.lessons[u].title) + '</b></button>';
+    return '<button role="tab" aria-selected="' + (u === unit) + '" data-u="' + u + '">Unit ' + u + ' <b>' + esc(D.lessons[u].title) + '</b> · ' + solvedCount(u) + '/' + n + '</button>';
   }).join('');
   const list = D.problems.filter(p => p.unit === unit);
   $('#side').innerHTML = '<h2>Unit ' + unit + '</h2>' +
-    '<a class="les" href="#lesson-' + unit + '"' + (cur === 'lesson' ? ' aria-current="page"' : '') + '><span class="mark"></span><span class="t">Lesson<br><span class="d">How and why it works</span></span></a>' +
+    '<a class="les" href="#lesson-' + unit + '"' + (cur === 'lesson' ? ' aria-current="page"' : '') + '><span class="mark"></span><span class="t">Lesson notes</span></a>' +
     list.map((p, i) => '<a href="#p-' + p.id + '" class="' + (store.solved[p.id] ? 'done' : '') + '"' + (cur === 'p-' + p.id ? ' aria-current="page"' : '') + '><span class="mark">' + (store.solved[p.id] ? '✓' : '') + '</span><span class="t">' + (i + 1) + '. ' + esc(p.title) + '<br><span class="d">' + p.diff + '</span></span></a>').join('');
   for (const el of document.querySelectorAll('#units [aria-selected=true], #side [aria-current=page]')) {
     const box = el.parentElement;
@@ -486,9 +520,10 @@ function renderLesson(u, focus) {
   const first = D.problems.find(p => p.unit === u);
   $('#main').innerHTML = '<article class="lesson"><div class="kick">Unit ' + u + ' lecture</div><h2>' + esc(L.title) + '</h2><p class="gist">' + L.gist + '</p>' +
     '<ul class="toc">' + L.sections.map(s => '<li><a href="#' + s.id + '">' + esc(s.title) + '</a></li>').join('') + '</ul>' +
-    '<p class="note">Every grey-blue code box runs. Change it and press Run (or Ctrl/⌘ + Enter) to see what happens.</p>' +
+    '<p class="note">The code boxes run. Edit one and press Run to see what changes.</p>' +
     L.sections.map(s => sectionHTML(s, true)).join('') +
-    '<p style="margin-top:28px"><a class="btn test" href="#p-' + first.id + '">Start the Unit ' + u + ' problems</a></p></article>';
+    '<p style="margin-top:24px"><a class="btn run" href="#p-' + first.id + '">Go to the Unit ' + u + ' problems</a></p></article>';
+  paintStatic($('#main'));
   mountSnips($('#main'));
   if (focus) {
     const el = document.getElementById(focus);
@@ -506,6 +541,7 @@ function openDrawer(id, chip) {
   $('#dunit').textContent = 'Unit ' + s.unit + ' lesson · ' + D.lessons[s.unit].title;
   $('#dtitle').textContent = s.title;
   $('#dbody').innerHTML = sectionHTML(s, false);
+  paintStatic($('#dbody'));
   mountSnips($('#dbody'));
   $('#dfull').href = '#' + id;
   const d = $('#drawer'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false');
@@ -544,26 +580,27 @@ function renderProblem(p) {
       (p.ban.length ? '<h3>Off limits here</h3><ul class="chips no">' + p.ban.map(b => '<li>' + esc(b[1]) + '</li>').join('') + '</ul>' : '') +
       '<h3>Build it step by step</h3><p class="sub">Each step adds a little code. Press <b>Run this</b> to load the step\'s input into the Run box and see what your code does so far.</p>' +
       '<ol class="steps">' + p.steps.map((s, i) => '<li class="' + (done[i] ? 'ok' : '') + '"><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p><pre><code>' + esc(s[2]) + '</code></pre>' +
-        '<div class="srow"><button class="btn run" data-step="' + i + '" style="min-height:36px">Run this</button><label class="tick"><input type="checkbox" data-done="' + i + '"' + (done[i] ? ' checked' : '') + '> Done</label></div>' +
+        '<div class="srow"><button class="btn sm" data-step="' + i + '">Run this</button><label class="tick"><input type="checkbox" data-done="' + i + '"' + (done[i] ? ' checked' : '') + '> Done</label></div>' +
         '<p class="see"><em>You should see:</em> ' + esc(s[3]) + '</p></li>').join('') + '</ol>' +
       '<details><summary>Hint</summary><p>' + esc(p.hint) + '</p></details>' +
       '<details><summary>Reference solution</summary><p class="note">Try first: you learn more from a failing test than from reading an answer.</p><pre><code>' + esc(p.solution) + '</code></pre></details>' +
     '</section>' +
     '<section class="ide" aria-label="Workbench">' +
       '<div class="bar"><button class="btn run" id="runbtn">Run ▶</button><button class="btn test" id="testbtn">Run tests</button><button class="btn" id="resetbtn">Reset code</button><button class="btn" id="copybtn">Copy as .py</button><span class="status pystatus">' + STATUS[pyState] + '</span></div>' +
-      '<div class="box"><div class="lbl">Your code<span>saved in this browser</span></div><div class="editor"><div class="gut" id="gut" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your Python code"></textarea></div></div>' +
+      '<div class="box"><div class="lbl">Your code<span>saved in this browser</span></div><div class="editor"><div class="gut" id="gut" aria-hidden="true"></div><div class="ed"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your Python code"></textarea></div></div></div>' +
       '<div id="lint"></div>' +
-      '<div class="box" style="margin-top:10px"><div class="lbl">Run box<span>runs after your code · any input you like</span></div><textarea id="scratch" spellcheck="false" autocapitalize="off" aria-label="Code to run against your solution"></textarea>' +
+      '<div class="box" style="margin-top:10px"><div class="lbl">Run box<span>runs after your code · any input you like</span></div><div class="ed"><textarea id="scratch" spellcheck="false" autocapitalize="off" aria-label="Code to run against your solution"></textarea></div>' +
         '<div class="con" id="console" aria-live="polite"></div></div>' +
       '<p class="kbd">Ctrl/⌘ + Enter: Run · add Shift: Run tests · Tab indents · Esc then Tab leaves an editor · each line\'s value shows after →</p>' +
       '<div id="tests" aria-live="polite"></div>' +
     '</section></div>';
   const ta = $('#code'), sc = $('#scratch');
   ta.value = code; sc.value = scratch; fit(sc);
+  makeEditor(ta, $('#gut')); makeEditor(sc);
+  paintStatic($('#main'));
   syncGutter(); lint(p);
   const doRun = () => runScratch(p), doTest = () => runTests(p);
   ta.addEventListener('input', () => { store.code[p.id] = ta.value; save(); syncGutter(); lint(p); });
-  ta.addEventListener('scroll', () => { $('#gut').scrollTop = ta.scrollTop; });
   ta.addEventListener('keydown', e => editKey(e, ta, doRun, doTest));
   sc.addEventListener('input', () => { store.scratch[p.id] = sc.value; save(); fit(sc); });
   sc.addEventListener('keydown', e => editKey(e, sc, doRun, doTest));
@@ -571,13 +608,13 @@ function renderProblem(p) {
   $('#testbtn').addEventListener('click', doTest);
   $('#resetbtn').addEventListener('click', () => {
     const b = $('#resetbtn');
-    if (b.dataset.armed) { ta.value = p.starter; delete store.code[p.id]; save(); syncGutter(); lint(p); b.textContent = 'Reset code'; delete b.dataset.armed; }
+    if (b.dataset.armed) { ta.value = p.starter; ta.paint(); delete store.code[p.id]; save(); syncGutter(); lint(p); b.textContent = 'Reset code'; delete b.dataset.armed; }
     else { b.dataset.armed = '1'; b.textContent = 'Click again to reset'; setTimeout(() => { if (b.isConnected && b.dataset.armed) { b.textContent = 'Reset code'; delete b.dataset.armed; } }, 3000); }
   });
   $('#copybtn').addEventListener('click', () => copyPy(p, ta.value));
   $('#main').querySelectorAll('.chip[data-t]').forEach(c => c.addEventListener('click', () => openDrawer(c.dataset.t, c)));
   $('#main').querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
-    sc.value = p.steps[+b.dataset.step][2]; store.scratch[p.id] = sc.value; save(); fit(sc);
+    sc.value = p.steps[+b.dataset.step][2]; store.scratch[p.id] = sc.value; save(); fit(sc); sc.paint();
     if (window.matchMedia('(max-width:1180px)').matches) sc.scrollIntoView({block: 'center'});
     doRun();
   }));
